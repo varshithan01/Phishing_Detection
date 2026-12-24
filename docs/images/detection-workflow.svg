@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Phishing Detection request workflow</title>
+  <desc id="desc">A browser form sends URL, SMS, or email input to Flask, which selects a dedicated feature pipeline and saved model before returning a classification.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111b30"/>
+      <stop offset="1" stop-color="#172b46"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#7dd3fc"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="650" rx="26" fill="#0b1220"/>
+  <text x="52" y="62" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700">One request path, three model pipelines</text>
+  <text x="52" y="94" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="16">The combined application branches on which form field was submitted.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="56" y="253" width="195" height="116" rx="18" fill="url(#panel)" stroke="#64748b"/>
+    <text x="153" y="296" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Browser form</text>
+    <text x="153" y="326" text-anchor="middle" fill="#94a3b8" font-size="14">URL · SMS · email</text>
+    <path d="M252 311H331" stroke="#7dd3fc" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="339" y="253" width="178" height="116" rx="18" fill="#172b46" stroke="#38bdf8"/>
+    <text x="428" y="296" text-anchor="middle" fill="#e0f2fe" font-size="18" font-weight="700">Flask route</text>
+    <text x="428" y="326" text-anchor="middle" fill="#94a3b8" font-size="14">integrated_app.py</text>
+    <path d="M518 311H571V179H616" fill="none" stroke="#7dd3fc" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M518 311H616" fill="none" stroke="#7dd3fc" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M518 311H571V443H616" fill="none" stroke="#7dd3fc" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="625" y="123" width="260" height="112" rx="18" fill="#162d43" stroke="#38bdf8"/>
+    <text x="755" y="160" text-anchor="middle" fill="#bae6fd" font-size="18" font-weight="700">URL pipeline</text>
+    <text x="755" y="188" text-anchor="middle" fill="#cbd5e1" font-size="14">URL + WHOIS + fetched-page features</text>
+    <text x="755" y="211" text-anchor="middle" fill="#94a3b8" font-size="13">PCA → PyCaret classifier</text>
+    <rect x="625" y="255" width="260" height="112" rx="18" fill="#211d43" stroke="#818cf8"/>
+    <text x="755" y="292" text-anchor="middle" fill="#e0e7ff" font-size="18" font-weight="700">SMS pipeline</text>
+    <text x="755" y="320" text-anchor="middle" fill="#cbd5e1" font-size="14">Saved text vectorizer</text>
+    <text x="755" y="343" text-anchor="middle" fill="#94a3b8" font-size="13">→ saved SMS classifier</text>
+    <rect x="625" y="387" width="260" height="112" rx="18" fill="#18352f" stroke="#34d399"/>
+    <text x="755" y="424" text-anchor="middle" fill="#d1fae5" font-size="18" font-weight="700">Email pipeline</text>
+    <text x="755" y="452" text-anchor="middle" fill="#cbd5e1" font-size="14">CountVectorizer</text>
+    <text x="755" y="475" text-anchor="middle" fill="#94a3b8" font-size="13">→ Multinomial Naive Bayes</text>
+    <path d="M886 179H968V311H1006" fill="none" stroke="#7dd3fc" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M886 311H1006" fill="none" stroke="#7dd3fc" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M886 443H968V311H1006" fill="none" stroke="#7dd3fc" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="1014" y="253" width="142" height="116" rx="18" fill="url(#panel)" stroke="#64748b"/>
+    <text x="1085" y="296" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Result</text>
+    <text x="1085" y="326" text-anchor="middle" fill="#94a3b8" font-size="14">Rendered label</text>
+    <rect x="56" y="548" width="1100" height="58" rx="14" fill="#311b24" stroke="#fb7185" stroke-opacity=".6"/>
+    <text x="80" y="583" fill="#fecdd3" font-size="15" font-weight="600">Safety note:</text>
+    <text x="172" y="583" fill="#e2e8f0" font-size="15">URL checks contact the submitted host and perform WHOIS lookups. Keep this demo local and use only trusted test URLs.</text>
+  </g>
+</svg>

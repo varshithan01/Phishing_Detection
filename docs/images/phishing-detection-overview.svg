@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Phishing Detection overview</title>
+  <desc id="desc">One Flask application routes URL, SMS, and email inputs to their corresponding machine learning models.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10172a"/>
+      <stop offset="1" stop-color="#172d4c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+  <circle cx="1060" cy="45" r="140" fill="#38bdf8" opacity=".08"/>
+  <circle cx="1150" cy="290" r="180" fill="#818cf8" opacity=".08"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="66" y="87" fill="#7dd3fc" font-size="16" font-weight="700" letter-spacing="3">URL  ·  SMS  ·  EMAIL</text>
+    <text x="64" y="151" fill="#f8fafc" font-size="43" font-weight="700">Phishing Detection</text>
+    <text x="66" y="190" fill="#cbd5e1" font-size="18">Three focused classifiers. One simple Flask interface.</text>
+    <g transform="translate(66 240)">
+      <rect width="164" height="56" rx="14" fill="#172b45" stroke="#38bdf8" stroke-opacity=".55"/>
+      <text x="82" y="35" text-anchor="middle" fill="#e0f2fe" font-size="17" font-weight="600">URL analysis</text>
+      <rect x="181" width="164" height="56" rx="14" fill="#172b45" stroke="#818cf8" stroke-opacity=".6"/>
+      <text x="263" y="35" text-anchor="middle" fill="#e0e7ff" font-size="17" font-weight="600">SMS filtering</text>
+      <rect x="362" width="164" height="56" rx="14" fill="#172b45" stroke="#34d399" stroke-opacity=".6"/>
+      <text x="444" y="35" text-anchor="middle" fill="#d1fae5" font-size="17" font-weight="600">Email filtering</text>
+    </g>
+    <g transform="translate(825 70)">
+      <path d="M130 5 230 42v79c0 79-51 122-100 149-49-27-100-70-100-149V42Z" fill="#132641" stroke="url(#accent)" stroke-width="4"/>
+      <path d="M82 144 115 177 181 104" fill="none" stroke="#67e8f9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="130" y="326" text-anchor="middle" fill="#cbd5e1" font-size="15">Educational demo · predictions can be wrong</text>
+    </g>
+  </g>
+</svg>
