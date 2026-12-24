@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Phishing URL Detection - Advanced Security Page"
+    />
+    <title>Phishing URL Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="https://znas.in/favicon.png" type="image/png" />
+    <style>
+      :root {
+        --primary-bg: #0f1123;
+        --nav-bg: #1a2040;
+        --card-bg: rgba(27, 36, 64, 0.95);
+        --accent: #25a4fe;
+        --active: #175cff;
+        --slider-bg: #181c35;
+        --slider-card: #232657;
+        --text-main: #edf1fc;
+        --text-muted: #bac3e2;
+        --danger: #ff3b3f;
+        --success: #19e680;
+        --desktop-padding: 32px;
+        --desktop-maxwidth: 960px;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, var(--primary-bg), #131642 97%)
+          fixed;
+        color: var(--text-main);
+        font-family: "Ubuntu", sans-serif;
+        box-sizing: border-box;
+      }
+      /* NAVBAR */
+      .navbar {
+        background: var(--nav-bg);
+        color: var(--text-main);
+        padding: 0.9rem 2.5rem;
+        position: fixed;
+        width: 100vw;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 36px rgba(16, 22, 64, 0.53);
+        transition: background 0.4s;
+      }
+      .nav-logo {
+        font-weight: 700;
+        font-size: 2rem;
+        letter-spacing: 2.5px;
+        color: var(--accent);
+        cursor: pointer;
+        user-select: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+      .nav-links a {
+        color: var(--text-main);
+        text-decoration: none;
+        font-size: 1.08rem;
+        letter-spacing: 1px;
+        position: relative;
+        transition: color 0.25s;
+        padding-bottom: 2px;
+      }
+      .nav-links a::after {
+        content: "";
+        display: block;
+        margin: 0 auto;
+        width: 0;
+        height: 2px;
+        background: var(--active);
+        transition: width 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--active);
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 80%;
+      }
+      @media (max-width: 700px) {
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 1rem 1rem;
+        }
+        .nav-links {
+          flex-direction: column;
+          gap: 0.85rem;
+          width: 100%;
+          margin-top: 0.6rem;
+        }
+      }
+      /* SLIDER */
+      .slider-container {
+        width: 100vw;
+        overflow: hidden;
+        margin-top: 73px;
+        background: var(--slider-bg);
+        border-bottom: 1px solid #23265780;
+        box-shadow: 0 6px 24px #181c3540;
+      }
+      .slider-track {
+        display: flex;
+        width: calc(240px * 10);
+        animation: scroll 30s linear infinite;
+      }
+      .slide {
+        flex: 0 0 240px;
+        margin: 1.3rem 18px 1.3rem 0;
+        background: var(--slider-card);
+        border-radius: 16px;
+        color: var(--text-main);
+        min-height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.08rem;
+        font-weight: 500;
+        box-shadow: 0 2px 16px #0001;
+        letter-spacing: 0.08em;
+        padding: 0.6rem 1rem;
+      }
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-1260px);
+        }
+      }
+      .slider-container:hover .slider-track {
+        animation-play-state: paused;
+      }
+      @media (max-width: 900px) {
+        .slide {
+          flex: 0 0 170px;
+          font-size: 0.97rem;
+        }
+        .slider-track {
+          width: calc(170px * 10);
+        }
+        @keyframes scroll {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-900px);
+          }
+        }
+      }
+      /* Desktop Layout */
+      .desktop-container {
+        max-width: var(--desktop-maxwidth);
+        margin: 0 auto;
+        padding: var(--desktop-padding);
+        margin-top: 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      /* FORM CARD */
+      .main-content {
+        width: 100%;
+        max-width: 470px;
+        margin: 4rem auto 0 auto;
+        padding: 2.3rem 2rem 2rem;
+        background: var(--card-bg);
+        border-radius: 24px;
+        box-shadow: 0 10px 42px #151c4250;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .main-content h1 {
+        color: var(--accent);
+        margin-bottom: 22px;
+        font-size: 2.25rem;
+        font-weight: 700;
+        text-align: center;
+      }
+      .main-content label {
+        color: var(--text-main);
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      .main-content input[type="text"] {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: #242949;
+        border: 1.5px solid #242949;
+        border-radius: 12px;
+        color: var(--text-main);
+        font-size: 1.07rem;
+        margin-bottom: 1.1rem;
+        outline: none;
+        transition: box-shadow 0.2s, border 0.2s;
+        box-shadow: 0 2px 16px #19317718;
+      }
+      .main-content input[type="text"]:focus {
+        border: 1.7px solid var(--accent);
+        box-shadow: 0 2px 18px #25a4fe21;
+      }
+      .main-content button {
+        width: 100%;
+        background: var(--active);
+        color: var(--text-main);
+        padding: 0.8rem 0;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        box-shadow: 0 2px 8px #0f1123cc;
+        letter-spacing: 0.09em;
+        transition: background 0.22s, color 0.22s;
+        cursor: pointer;
+        margin-top: 6px;
+      }
+      .main-content button:hover {
+        background: var(--accent);
+        color: var(--nav-bg);
+      }
+      /* RESULT MESSAGE */
+      .result-message {
+        margin-top: 1.6rem;
+        padding: 1rem;
+        border-radius: 10px;
+        font-size: 1.23rem;
+        font-weight: bold;
+        text-align: center;
+        box-shadow: 0 2px 12px #0f11233a;
+        width: 100%;
+      }
+      .result-success {
+        color: var(--success);
+        background: #14213d;
+      }
+      .result-danger {
+        color: var(--danger);
+        background: #1c0821;
+      }
+      .result-url {
+        color: var(--accent);
+        margin-top: 0.3rem;
+        font-size: 0.93rem;
+        word-break: break-all;
+        font-weight: 500;
+      }
+      @media (max-width: 600px) {
+        .main-content {
+          padding: 1.1rem 0.8rem;
+        }
+        .main-content h1 {
+          font-size: 1.5rem;
+        }
+        .desktop-container {
+          padding: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <span class="nav-logo">PHISHING DETECTOR</span>
+      <span class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="#">Detection</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </span>
+    </nav>
+    <!-- Infinite Slider -->
+    <div class="slider-container">
+      <div class="slider-track">
+        <div class="slide">Real-time Phishing Protection</div>
+        <div class="slide">Machine Learning Detection</div>
+        <div class="slide">Comprehensive Security Reports</div>
+        <div class="slide">Banking & Personal Data Safety</div>
+        <div class="slide">Enterprise-grade Performance</div>
+        <div class="slide">Detects Zero-Day Threats</div>
+        <div class="slide">Modern UI/UX Experience</div>
+        <div class="slide">Secures Any Website or App</div>
+        <div class="slide">Cloud & On-premise Ready</div>
+        <div class="slide">Continuous URL Verification</div>
+      </div>
+    </div>
+    <!-- Main Content Area for Desktop Centering -->
+    <div class="desktop-container">
+      <div class="main-content">
+        <h1>PHISHING URL DETECTION</h1>
+        <form method="post" action="/">
+          <label for="url">Enter URL to Check:</label>
+          <input
+            type="text"
+            name="url"
+            id="url"
+            placeholder="Paste URL"
+            required
+            autocomplete="off"
+          />
+          <button type="submit">Check now</button>
+        </form>
+        <!-- Flask result rendering -->
+        {% if data_url %}
+        <div
+          class="result-message {% if data_url.prediction_label == 1 %}result-danger{% else %}result-success{% endif %}"
+        >
+          {% if data_url.prediction_label == 1 %} URL does not look secure! {%
+          else %} URL Looks Secure! {% endif %}
+          <div class="result-url">{{url}}</div>
+        </div>
+        {% endif %}
+      </div>
+      <div class="main-content">
+        <h1>SMS SPAM DETECTION</h1>
+        <form method="post" action="/">
+          <label for="sms_text">Enter SMS Text:</label>
+          <input
+            type="text"
+            name="sms_text"
+            id="sms_text"
+            placeholder="Paste SMS text"
+            required
+            autocomplete="off"
+          />
+          <button type="submit">Check SMS</button>
+        </form>
+        {% if data_sms %}
+        <div
+          class="result-message {% if data_sms.result == 'Spam' %}result-danger{% else %}result-success{% endif %}"
+        >
+          {{ data_sms.result }}
+          <div class="result-url">{{ data_sms.text }}</div>
+        </div>
+        {% endif %}
+      </div>
+      <div class="main-content">
+        <h1>EMAIL SPAM DETECTION</h1>
+        <form method="post" action="/">
+          <label for="email">Enter Email Text:</label>
+          <input
+            type="text"
+            name="email"
+            id="email"
+            placeholder="Paste email text"
+            required
+            autocomplete="off"
+          />
+          <button type="submit">Check Email</button>
+        </form>
+        {% if data_email %}
+        <div
+          class="result-message {% if data_email.result == 'Spam' %}result-danger{% else %}result-success{% endif %}"
+        >
+          {{ data_email.result }}
+          <div class="result-url">{{ data_email.text }}</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>
